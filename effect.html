@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<style>
+    .box{
+        width: 500px;
+        height: 500px;
+        background-color: rgb(255, 39, 172);
+        margin-top: 50px;
+        border-radius: 10px;
+    }
+</style>
+<body>
+    <div class="container mt-5">
+        <button class="btn btn-primary" id="show">Show</button>
+        <button class="btn btn-danger" id="hide">Hide</button>
+        <button class="btn btn-warning hide_show">Hide/Show</button>
+        <div class="box pt-5">
+            <form action="" class="container">
+                <input type="text" name="" id="name" placeholder="Enter username" class="form-control">
+                <button type="button" class="btn btn-success mt-3" id="btnSubmit">Submit</button>
+            </form>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+<script>
+    $(document).ready(function(){
+        $('#show').click(function(){
+            // $('.box').show(500);
+            // $('.box').fadeIn(500);
+            $('.box').slideDown();
+        })
+        $('#hide').click(function(){
+            // $('.box').hide(500);
+            // $('.box').fadeOut(500);
+            $('.box').slideUp();
+        })
+        $('.hide_show').click(function(){
+            // $('.box').toggle(500);
+            // $('.box').fadeToggle(500);
+            $('.box').slideToggle(500);
+        })
+        $('#btnSubmit').click(function(){
+            const username=$('#name').val();
+            $('#name').val('');
+
+            $('#tbody').append(`
+                <tr>
+                   <td>${username}</td>
+                   <td>
+                        <button class="btn btn-success" id="btnEdit">Edit</button>
+                        <button class="btn btn-danger" id="btnDelete">Delete</button> 
+                    </td>
+                </tr> 
+            `)
+        })
+        $(document).on('click','#btnDelete',function(){
+            let tr=$(this).parents('tr');
+            tr.remove();
+        })
+    })
+
+</script>
